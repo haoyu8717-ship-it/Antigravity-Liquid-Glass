@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Antigravity Liquid Glass - Components & Interactive Elements
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Inputs, Textareas, Search Bars (exclude range/checkbox/Switcher widgets)
+   -------------------------------------------------------------------------- */
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not(#ag-switcher-panel *),
+textarea:not(#ag-switcher-panel *),
+div[contenteditable="true"]:not(#ag-switcher-panel *),
+[class*="textarea"]:not(#ag-switcher-panel *) {
+  background: var(--ag-glass-card) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid var(--ag-glass-border) !important;
+  color: var(--ag-text) !important;
+  border-radius: 12px !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]):focus,
+textarea:focus,
+div[contenteditable="true"]:focus {
+  border-color: var(--ag-accent) !important;
+  box-shadow: 0 0 0 3px var(--ag-accent-glow), 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+  outline: none !important;
+}
+
+/* Chat Prompt Input Container (Bottom of conversation + Antigravity 2.36.0 surface-composer) */
+form,
+div[class*="prompt-box"],
+div[class*="input-container"] {
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid var(--ag-glass-border) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35) !important;
+}
+
+html:not(#_) body .surface-composer,
+html:not(#_) body[data-agy-theme] .surface-composer.bg-card-border,
+html:not(#_) body[data-agy-theme].dark .surface-composer,
+html:not(#_) #root .surface-composer {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 100%) !important;
+  background-color: transparent !important;
+  border-radius: var(--ag-border-radius, 18px) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* VisionOS Dynamic Cursor-Tracking Specular Rim Light & Floating Shadow (scoped locally) */
+html:not(#_) body.ag-specular-active:not(.ag-performance-mode) .surface-composer {
+  background: radial-gradient(
+    520px circle at var(--ag-spec-x, 50%) var(--ag-spec-y, 20%),
+    rgba(255, 255, 255, 0.42) 0%,
+    var(--ag-glass-border-glow, rgba(255, 199, 44, 0.22)) 35%,
+    rgba(255, 255, 255, 0.06) 72%
+  ) !important;
+  background-color: transparent !important;
+  box-shadow: var(--ag-shadow-x, 0px) var(--ag-shadow-y, 18px) 44px rgba(0, 0, 0, 0.38) !important;
+}
+
+html:not(#_) body .surface-composer > .surface-composer-card,
+html:not(#_) body[data-agy-theme] .surface-composer > .surface-composer-card,
+html:not(#_) body[data-agy-theme][data-newux-theme] .surface-composer > .surface-composer-card.bg-card,
+html:not(#_) #root .surface-composer .surface-composer-card {
+  background: var(--ag-glass-sidebar, rgba(12, 18, 34, 0.42)) !important;
+  background-color: var(--ag-glass-sidebar, rgba(12, 18, 34, 0.42)) !important;
+  backdrop-filter: blur(var(--ag-glass-card-blur, 22px)) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(var(--ag-glass-card-blur, 22px)) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: calc(var(--ag-border-radius, 18px) - 1px) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22) !important;
+}
+
+html:not(#_) body.ag-specular-active:not(.ag-performance-mode) .surface-composer > .surface-composer-card {
+  background-image: radial-gradient(
+    420px circle at var(--ag-spec-x, 50%) var(--ag-spec-y, 0%),
+    rgba(255, 255, 255, 0.11) 0%,
+    transparent 65%
+  ) !important;
+  background-color: var(--ag-glass-sidebar, rgba(12, 18, 34, 0.42)) !important;
+}
+
+body.ag-specular-active:not(.ag-performance-mode) #ag-switcher-panel.active {
+  background-image: radial-gradient(
+    460px circle at var(--ag-spec-x, 50%) var(--ag-spec-y, 0%),
+    rgba(255, 255, 255, 0.08) 0%,
+    transparent 62%
+  ) !important;
+  box-shadow: var(--ag-shadow-x, 0px) calc(var(--ag-shadow-y, 18px) + 10px) 72px rgba(0, 0, 0, 0.68),
+              inset 0 1px 1px rgba(255, 255, 255, 0.30) !important;
+}
+
+.surface-composer-card div[contenteditable="true"],
+.surface-composer-card textarea {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Glass Buttons & Pills
+   -------------------------------------------------------------------------- */
+button, .button, [role="button"] {
+  border-radius: 10px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+button:hover:not(:disabled),
+[role="button"]:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled),
+[role="button"]:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Primary Glass Buttons */
+button.bg-primary,
+button[class*="primary"] {
+  background: var(--ag-accent) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 18px var(--ag-accent-glow) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+button.bg-primary:hover,
+button[class*="primary"]:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 24px var(--ag-accent-glow) !important;
+}
+
+/* Secondary / Ghost Glass Buttons (no per-button backdrop-filter: avoids 100+ redundant GPU blur layers) */
+button.bg-secondary,
+button[class*="secondary"],
+button[class*="ghost"] {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+button.bg-secondary:hover,
+button[class*="secondary"]:hover,
+button[class*="ghost"]:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Modals, Popups, Command Palette
+   -------------------------------------------------------------------------- */
+div[role="dialog"],
+div[class*="modal"],
+div[class*="popup"],
+div[class*="command-center"] {
+  background: rgba(14, 18, 32, 0.82) !important;
+  backdrop-filter: blur(32px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
+  border: 1px solid var(--ag-glass-border) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1) inset !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Dropdown Menus, Context Menus, Listboxes
+   -------------------------------------------------------------------------- */
+div[role="menu"],
+div[role="listbox"],
+div[class*="dropdown"],
+div[class*="context-menu"] {
+  background: rgba(16, 22, 38, 0.88) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  border: 1px solid var(--ag-glass-border) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5) !important;
+  padding: 6px !important;
+}
+
+div[role="menuitem"],
+div[role="option"] {
+  border-radius: 8px !important;
+  transition: all 0.15s ease !important;
+}
+
+div[role="menuitem"]:hover,
+div[role="option"]:hover,
+div[role="menuitem"][data-highlighted],
+div[role="option"][data-highlighted] {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Toasts & Notifications
+   -------------------------------------------------------------------------- */
+.toast-viewport > div,
+div[class*="toast"],
+div[class*="notification"] {
+  background: rgba(20, 26, 44, 0.85) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: 1px solid var(--ag-glass-border) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Tooltips
+   -------------------------------------------------------------------------- */
+div[role="tooltip"],
+[class*="tooltip"] {
+  background: rgba(10, 14, 24, 0.90) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+  font-size: 12px !important;
+}

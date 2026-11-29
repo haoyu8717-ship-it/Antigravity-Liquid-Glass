@@ -1,0 +1,48 @@
+{
+  "id": "ios-flow",
+  "name": "原版 iOS 流光",
+  "author": "Antigravity Liquid Glass",
+  "version": "1.0.1",
+  "description": "苹果原汁原味液态流动光感，极致轻盈圆润，晶莹透亮，柔和微呼吸",
+  "colors": {
+    "accent": "#0071e3",
+    "accentForeground": "#ffffff",
+    "accentGlow": "rgba(0, 113, 227, 0.55)",
+    "background": "rgba(8, 12, 22, 0.38)",
+    "sidebar": "rgba(14, 20, 36, 0.48)",
+    "sidebarSecondary": "rgba(22, 32, 56, 0.35)",
+    "card": "rgba(255, 255, 255, 0.06)",
+    "cardHover": "rgba(255, 255, 255, 0.12)",
+    "border": "rgba(255, 255, 255, 0.09)",
+    "borderGlow": "rgba(0, 113, 227, 0.35)",
+    "editor": "rgba(10, 15, 26, 0.82)",
+    "terminal": "rgba(7, 11, 20, 0.88)",
+    "text": "#ffffff",
+    "textMuted": "#94a3b8",
+    "inputBg": "rgba(255, 255, 255, 0.07)",
+    "inputBorder": "rgba(255, 255, 255, 0.15)",
+    "buttonBg": "rgba(0, 113, 227, 0.25)",
+    "buttonHover": "rgba(0, 113, 227, 0.45)",
+    "lightA": "rgba(0, 113, 227, 0.55)",
+    "lightB": "rgba(139, 92, 246, 0.45)",
+    "lightC": "rgba(56, 189, 248, 0.40)",
+    "lightD": "rgba(236, 72, 153, 0.28)"
+  },
+  "glass": {
+    "blur": "28px",
+    "sidebarBlur": "36px",
+    "cardBlur": "20px",
+    "editorBlur": "14px",
+    "borderRadius": "18px",
+    "borderWidth": "1px",
+    "specularHighlight": "linear-gradient(135deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.02) 100%)",
+    "shadow": "0 16px 48px 0 rgba(0, 0, 0, 0.45)"
+  },
+  "animation": {
+    "enabled": true,
+    "speed": "22s",
+    "breathingSpeed": "14s",
+    "glowIntensity": "1.2",
+    "performanceMode": false
+  }
+}

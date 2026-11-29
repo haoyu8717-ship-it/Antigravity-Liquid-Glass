@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%">
+  <defs>
+    <!-- Curry Golden State Championship Aura Gradients -->
+    <radialGradient id="warriorsBlue" cx="25%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#1d428a" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#0c2340" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#050a14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="championshipGold" cx="80%" cy="25%" r="60%">
+      <stop offset="0%" stop-color="#ffc72c" stop-opacity="0.65"/>
+      <stop offset="35%" stop-color="#fdb927" stop-opacity="0.35"/>
+      <stop offset="70%" stop-color="#b45309" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#050a14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="currySplash" cx="50%" cy="80%" r="55%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.5"/>
+      <stop offset="40%" stop-color="#ffc72c" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#050a14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stadiumDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#081020"/>
+      <stop offset="50%" stop-color="#050913"/>
+      <stop offset="100%" stop-color="#020408"/>
+    </linearGradient>
+    <filter id="curryGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="85"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#stadiumDark)"/>
+  <g filter="url(#curryGlow)">
+    <circle cx="450" cy="280" r="540" fill="url(#warriorsBlue)"/>
+    <circle cx="1500" cy="320" r="500" fill="url(#championshipGold)"/>
+    <circle cx="960" cy="850" r="560" fill="url(#currySplash)"/>
+    <ellipse cx="1100" cy="450" rx="350" ry="200" fill="#ffc72c" opacity="0.18"/>
+  </g>
+</svg>

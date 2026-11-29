@@ -1,0 +1,279 @@
+/* ==========================================================================
+   Antigravity Liquid Glass - Panels & Layout Areas (v1.0.3)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Top Window Bar & Native Caption Button Margin (Antigravity Title Bar)
+   Fixed: Supports both legacy h-screen and 2.33.0 agy-shell; keeps menu items crisp
+   -------------------------------------------------------------------------- */
+.agy-shell > div.shrink-0,
+div.h-screen.w-screen > div.shrink-0,
+div[class*="h-screen"][class*="w-screen"] > div.shrink-0 {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 35px !important;
+  min-height: 35px !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  z-index: 50 !important;
+}
+
+.agy-shell > div.shrink-0 > div,
+div.h-screen.w-screen > div.shrink-0 > div,
+div[class*="h-screen"][class*="w-screen"] > div.shrink-0 > div,
+div.flex.items-center.gap-1.px-2.h-full.bg-sidebar.w-full {
+  background: var(--ag-glass-sidebar) !important;
+  backdrop-filter: blur(var(--ag-glass-sidebar-blur)) saturate(200%) brightness(110%) !important;
+  -webkit-backdrop-filter: blur(var(--ag-glass-sidebar-blur)) saturate(200%) brightness(110%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-right: none !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.20) !important;
+  padding-right: 145px !important; /* Dedicated space for Windows native minimize/maximize/close caption overlay */
+  -webkit-app-region: drag !important; /* Window drag area */
+  box-sizing: border-box !important;
+  height: 35px !important;
+}
+
+/* Ensure buttons and menus inside top bar can be clicked and stay clean/compact */
+.agy-shell > div.shrink-0 button,
+.agy-shell > div.shrink-0 a,
+.agy-shell > div.shrink-0 [role="button"],
+.agy-shell > div.shrink-0 input,
+.agy-shell > div.shrink-0 div[class*="clickable"],
+div.h-screen.w-screen > div.shrink-0 button,
+div.h-screen.w-screen > div.shrink-0 a,
+div.h-screen.w-screen > div.shrink-0 [role="button"],
+div.h-screen.w-screen > div.shrink-0 input,
+div.h-screen.w-screen > div.shrink-0 div[class*="clickable"] {
+  -webkit-app-region: no-drag !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  border-radius: 6px !important;
+}
+
+.agy-shell > div.shrink-0 button:hover,
+.agy-shell > div.shrink-0 [role="button"]:hover {
+  background: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Sidebar (Activity Bar, Navigation, Project Selector, Conversations)
+   Scoped to left sidebar (excludes top title bar .w-full.bg-sidebar)
+   -------------------------------------------------------------------------- */
+.agy-inset-shell .bg-sidebar,
+div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar,
+div.flex.flex-col.bg-sidebar {
+  background: var(--ag-glass-sidebar) !important;
+  backdrop-filter: blur(var(--ag-glass-sidebar-blur)) saturate(210%) brightness(110%) !important;
+  -webkit-backdrop-filter: blur(var(--ag-glass-sidebar-blur)) saturate(210%) brightness(110%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Inner nested .bg-sidebar headers (项目分组 / 对话管理 / sticky headers) must be transparent so no solid black bars appear */
+div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar .bg-sidebar,
+.agy-inset-shell .bg-sidebar .bg-sidebar,
+.agy-shell .bg-sidebar [class*="section-header"],
+.agy-shell .bg-sidebar > * .bg-sidebar {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
+}
+
+/* Sidebar splitter / border */
+.bg-border.flex-shrink-0.relative.z-30.w-\[1px\].h-full {
+  background: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 0 10px var(--ag-glass-border-glow);
+}
+
+/* Sidebar Buttons & Floating Pills - Soft, Rounded & Luxurious (No Harsh Boxes) */
+div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar button,
+div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar div[role="button"],
+div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar a {
+  border-radius: 14px !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Subtle Glass Pill Fill for Conversation / Action items */
+div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar button,
+div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar div[role="button"] {
+  background: rgba(255, 255, 255, 0.03) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar button:hover,
+div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar div[role="button"]:hover,
+div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar a:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+  transform: translateY(-1px);
+}
+
+/* Active Conversation Indicator - Apple Style Fluid Capsule */
+div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar .bg-secondary,
+div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar [aria-selected="true"],
+div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar .bg-sidebar-secondary,
+div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar div[class*="selected"],
+div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar [data-state="active"] {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 8px 24px var(--ag-accent-glow) !important;
+  color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Main Workspace & AI Conversation Thread
+   -------------------------------------------------------------------------- */
+.relative.z-0.flex-1.flex.min-h-0.h-full,
+div.flex-1.flex.min-h-0.relative {
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+/* Message bubbles / Agent response cards (exclude Switcher drawer & composer-card) */
+div[class*="message"]:not(#ag-switcher-panel *),
+div[class*="bubble"]:not(#ag-switcher-panel *),
+.bg-card:not(#ag-switcher-panel *):not(.surface-composer-card) {
+  background: var(--ag-glass-card) !important;
+  backdrop-filter: blur(var(--ag-glass-card-blur)) saturate(180%) brightness(105%) !important;
+  -webkit-backdrop-filter: blur(var(--ag-glass-card-blur)) saturate(180%) brightness(105%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: var(--ag-border-radius, 18px) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14), var(--ag-glass-shadow) !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+div[class*="message"]:not(#ag-switcher-panel *):hover,
+.bg-card:not(#ag-switcher-panel *):not(.surface-composer-card):hover {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* User Prompt Container / Card */
+div[class*="user-query"],
+div[class*="user-message"] {
+  background: rgba(255, 255, 255, 0.07) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.20) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Code Block & Editor - Keep Sharp & Legible
+   -------------------------------------------------------------------------- */
+pre, code, .editor-container, [class*="monaco-editor"], [class*="code-block"] {
+  font-family: var(--font-mono, "SF Mono", "Fira Code", Menlo, monospace) !important;
+}
+
+pre {
+  background: var(--ag-glass-editor) !important;
+  backdrop-filter: blur(var(--ag-glass-editor-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--ag-glass-editor-blur)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Code block header bar (file name / copy button) */
+pre > div:first-child,
+div[class*="code-header"] {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 14px 14px 0 0 !important;
+}
+
+/* Editor Tabs */
+div[class*="tabs"],
+div[role="tablist"] {
+  background: rgba(10, 15, 28, 0.45) !important;
+  backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+div[role="tab"] {
+  border-radius: 10px 10px 0 0 !important;
+  transition: all 0.2s ease !important;
+}
+
+div[role="tab"][aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-bottom: none !important;
+  color: #fff !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Terminal & Output Panels
+   -------------------------------------------------------------------------- */
+div[class*="terminal"],
+div[class*="xterm"],
+div[class*="output"] {
+  background: var(--ag-glass-terminal) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 14px !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Status Bar & Bottom Action Area
+   -------------------------------------------------------------------------- */
+footer,
+div[class*="status-bar"],
+div[class*="statusbar"] {
+  background: var(--ag-glass-sidebar) !important;
+  backdrop-filter: blur(var(--ag-glass-sidebar-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--ag-glass-sidebar-blur)) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Artifacts Inspection & Web Aux Pane
+   -------------------------------------------------------------------------- */
+div[class*="artifact"],
+div[class*="aux-pane"] {
+  background: rgba(12, 16, 28, 0.65) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Curry 30 Exclusive Theme Details (v1.0.6 + ag-hide-curry-sidebar guard)
+   -------------------------------------------------------------------------- */
+body.ag-hide-curry-sidebar #ag-curry-header-badge,
+body.ag-hide-curry-sidebar #ag-curry-court-divider,
+body.ag-hide-curry-sidebar #ag-curry-watermark {
+  display: none !important;
+}
+
+body[data-ag-theme="curry"]:not(.ag-hide-curry-sidebar) .bg-sidebar [aria-selected="true"],
+body[data-ag-theme="curry"]:not(.ag-hide-curry-sidebar) .bg-sidebar div[class*="selected"],
+body[data-ag-theme="curry"]:not(.ag-hide-curry-sidebar) .bg-sidebar [data-state="active"] {
+  border: 1px solid rgba(255, 199, 44, 0.50) !important;
+  border-left: 3px solid #ffc72c !important;
+  background: linear-gradient(135deg, rgba(29, 66, 138, 0.45) 0%, rgba(255, 199, 44, 0.14) 100%) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 0 20px rgba(255, 199, 44, 0.40) !important;
+}
+
+body[data-ag-theme="curry"]:not(.ag-hide-curry-sidebar) div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar a:hover,
+body[data-ag-theme="curry"]:not(.ag-hide-curry-sidebar) div.h-full.w-full.flex.flex-col.pb-2.bg-sidebar button:hover {
+  border-color: rgba(255, 199, 44, 0.35) !important;
+  box-shadow: 0 0 14px rgba(255, 199, 44, 0.25) !important;
+}
+
+/* Subtle Curry Golden Accent for New Conversation */
+body[data-ag-theme="curry"]:not(.ag-hide-curry-sidebar) .bg-sidebar div.px-2 > div.flex.flex-col > button:first-of-type,
+body[data-ag-theme="curry"]:not(.ag-hide-curry-sidebar) .bg-sidebar button[class*="new-conversation"] {
+  border: 1px solid rgba(255, 199, 44, 0.35) !important;
+  background: linear-gradient(135deg, rgba(29, 66, 138, 0.35) 0%, rgba(255, 199, 44, 0.12) 100%) !important;
+}
+
+

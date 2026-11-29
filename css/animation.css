@@ -1,0 +1,255 @@
+/* ==========================================================================
+   Antigravity Liquid Glass - Ambient Light & Motion Engine (v1.0.1)
+   ========================================================================== */
+
+/* Background Container: Sits behind Antigravity UI */
+#ag-liquid-background {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -9999;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--ag-bg-base, #050814);
+  transition: background-color 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  contain: strict;
+}
+
+/* 3D Perspective Stage wrapping background layers & orbs (excludes scrim & vignette) */
+#ag-liquid-bg-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+body.ag-parallax-animating #ag-liquid-bg-stage {
+  will-change: transform;
+}
+
+body.ag-parallax-animating [data-ag-parallax-ui] {
+  will-change: translate;
+}
+
+/* Background image, video & WebWallGL live scene layers */
+#ag-liquid-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: var(--ag-bg-image-opacity, 0.45);
+  transition: opacity 0.6s ease, filter 0.35s ease;
+  filter: blur(var(--ag-bg-image-blur, 8px));
+  transform: scale(1.03);
+  z-index: 1;
+}
+
+#ag-liquid-bg-video,
+#ag-liquid-bg-live {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  opacity: 0;
+  transition: opacity 0.45s ease, filter 0.35s ease;
+  z-index: 1;
+  pointer-events: none;
+  background: transparent;
+}
+
+#ag-liquid-bg-video {
+  object-fit: cover;
+}
+
+body.ag-we-active #ag-liquid-bg-image,
+body.ag-we-active #ag-liquid-bg-video,
+body.ag-we-active #ag-liquid-bg-live {
+  filter: blur(var(--ag-wallpaper-blur, 0px));
+  transform: none;
+}
+
+body.ag-we-active:not(.ag-we-show-orbs) .ag-orb {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* 4 GPU-Accelerated Dynamic Ambient Light Orbs - Brighter & More Vivid for True Glass Glow */
+.ag-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(var(--ag-orb-blur, 75px));
+  will-change: transform;
+  opacity: var(--ag-glow-intensity, 1.1);
+  transition: background 1.2s ease, opacity 1.2s ease;
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+
+.ag-orb-1 {
+  width: 75vw;
+  height: 75vw;
+  max-width: 960px;
+  max-height: 960px;
+  top: -15%;
+  left: -10%;
+  background: radial-gradient(circle, var(--ag-light-a, rgba(0, 113, 227, 0.55)) 0%, transparent 68%);
+  animation: ag-float-1 var(--ag-anim-speed, 22s) infinite ease-in-out alternate;
+}
+
+.ag-orb-2 {
+  width: 70vw;
+  height: 70vw;
+  max-width: 900px;
+  max-height: 900px;
+  top: 5%;
+  right: -15%;
+  background: radial-gradient(circle, var(--ag-light-b, rgba(139, 92, 246, 0.45)) 0%, transparent 68%);
+  animation: ag-float-2 calc(var(--ag-anim-speed, 22s) * 1.15) infinite ease-in-out alternate;
+}
+
+.ag-orb-3 {
+  width: 65vw;
+  height: 65vw;
+  max-width: 800px;
+  max-height: 800px;
+  bottom: -15%;
+  left: 15%;
+  background: radial-gradient(circle, var(--ag-light-c, rgba(56, 189, 248, 0.40)) 0%, transparent 68%);
+  animation: ag-float-3 calc(var(--ag-anim-speed, 22s) * 0.9) infinite ease-in-out alternate;
+}
+
+.ag-orb-4 {
+  width: 55vw;
+  height: 55vw;
+  max-width: 700px;
+  max-height: 700px;
+  bottom: 12%;
+  right: 12%;
+  background: radial-gradient(circle, var(--ag-light-d, rgba(236, 72, 153, 0.28)) 0%, transparent 68%);
+  animation: ag-float-4 calc(var(--ag-anim-speed, 22s) * 1.25) infinite ease-in-out alternate;
+}
+
+/* Adjustable Wallpaper Readability Scrim & Breathing Vignette */
+#ag-liquid-scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  background: rgba(5, 10, 22, var(--ag-scrim-opacity, 0));
+  transition: background 0.25s ease;
+  pointer-events: none;
+}
+
+/* Subtle Breathing Atmosphere */
+#ag-liquid-vignette {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.50) 100%);
+  animation: ag-breathe-glow var(--ag-breath-speed, 14s) infinite ease-in-out alternate;
+  pointer-events: none;
+}
+
+/* Organic Ambient Float Animations */
+@keyframes ag-float-1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(14vw, 12vh, 0) scale(1.08); }
+  100% { transform: translate3d(8vw, 24vh, 0) scale(0.96); }
+}
+
+@keyframes ag-float-2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-15vw, 14vh, 0) scale(0.94); }
+  100% { transform: translate3d(-10vw, -10vh, 0) scale(1.06); }
+}
+
+@keyframes ag-float-3 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-12vw, -18vh, 0) scale(1.10); }
+  100% { transform: translate3d(15vw, -6vh, 0) scale(0.95); }
+}
+
+@keyframes ag-float-4 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-14vw, -10vh, 0) scale(1.05); }
+  100% { transform: translate3d(12vw, -18vh, 0) scale(0.92); }
+}
+
+@keyframes ag-breathe-glow {
+  0% { opacity: 0.85; }
+  50% { opacity: 0.98; }
+  100% { opacity: 0.85; }
+}
+
+/* Accessibility: prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .ag-orb {
+    animation: none !important;
+    transform: none !important;
+  }
+  #ag-liquid-vignette {
+    animation: none !important;
+  }
+  #ag-liquid-bg-stage {
+    transform: none !important;
+    will-change: auto !important;
+  }
+  [data-ag-parallax-ui] {
+    translate: none !important;
+    will-change: auto !important;
+  }
+}
+
+/* ==========================================================================
+   PERFORMANCE MODE (Truly 0% GPU Overhead)
+   Fixed: Eliminates universal wildcard blur that caused stuttering
+   ========================================================================== */
+body.ag-performance-mode #ag-liquid-bg-stage {
+  transform: none !important;
+  will-change: auto !important;
+}
+
+body.ag-performance-mode [data-ag-parallax-ui] {
+  translate: none !important;
+  will-change: auto !important;
+}
+
+body.ag-performance-mode .ag-orb {
+  display: none !important;
+  animation: none !important;
+}
+
+body.ag-performance-mode #ag-liquid-vignette {
+  display: none !important;
+  animation: none !important;
+}
+
+body.ag-performance-mode #ag-liquid-background {
+  background: #090d16 !important;
+}
+
+/* Strictly disable all GPU multi-pass backdrop-filters */
+body.ag-performance-mode .bg-sidebar,
+body.ag-performance-mode .bg-background,
+body.ag-performance-mode .bg-card,
+body.ag-performance-mode button,
+body.ag-performance-mode div,
+body.ag-performance-mode pre,
+body.ag-performance-mode input {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.ag-performance-mode .bg-sidebar {
+  background: #0d1220 !important;
+}

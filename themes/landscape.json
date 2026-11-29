@@ -1,0 +1,48 @@
+{
+  "id": "landscape",
+  "name": "自然风景",
+  "author": "Antigravity Liquid Glass",
+  "version": "1.0.1",
+  "description": "暮色雪山与极光晨雾，落霞橙红、翠玉薄雾与微醺紫夜，高山旷野诗意",
+  "colors": {
+    "accent": "#10b981",
+    "accentForeground": "#ffffff",
+    "accentGlow": "rgba(16, 185, 129, 0.45)",
+    "background": "rgba(8, 12, 20, 0.45)",
+    "sidebar": "rgba(12, 18, 30, 0.52)",
+    "sidebarSecondary": "rgba(18, 28, 46, 0.40)",
+    "card": "rgba(255, 255, 255, 0.05)",
+    "cardHover": "rgba(255, 255, 255, 0.10)",
+    "border": "rgba(255, 255, 255, 0.10)",
+    "borderGlow": "rgba(16, 185, 129, 0.35)",
+    "editor": "rgba(8, 14, 22, 0.82)",
+    "terminal": "rgba(5, 10, 16, 0.88)",
+    "text": "#f8fafc",
+    "textMuted": "#a7f3d0",
+    "inputBg": "rgba(255, 255, 255, 0.06)",
+    "inputBorder": "rgba(16, 185, 129, 0.25)",
+    "buttonBg": "rgba(16, 185, 129, 0.22)",
+    "buttonHover": "rgba(16, 185, 129, 0.40)",
+    "lightA": "rgba(244, 63, 94, 0.45)",
+    "lightB": "rgba(16, 185, 129, 0.45)",
+    "lightC": "rgba(139, 92, 246, 0.35)",
+    "lightD": "rgba(251, 146, 60, 0.30)"
+  },
+  "glass": {
+    "blur": "28px",
+    "sidebarBlur": "32px",
+    "cardBlur": "20px",
+    "editorBlur": "14px",
+    "borderRadius": "18px",
+    "borderWidth": "1px",
+    "specularHighlight": "linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(16, 185, 129, 0.05) 100%)",
+    "shadow": "0 16px 48px 0 rgba(0, 0, 0, 0.45)"
+  },
+  "animation": {
+    "enabled": true,
+    "speed": "24s",
+    "breathingSpeed": "14s",
+    "glowIntensity": "1.15",
+    "performanceMode": false
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "custom",
+  "name": "自定义主题",
+  "author": "User",
+  "version": "1.0.0",
+  "description": "用户专属自定义主题，全部色彩与玻璃参数自由调节",
+  "colors": {
+    "accent": "#a855f7",
+    "accentForeground": "#ffffff",
+    "accentGlow": "rgba(168, 85, 247, 0.45)",
+    "background": "rgba(12, 14, 28, 0.60)",
+    "sidebar": "rgba(16, 20, 36, 0.70)",
+    "sidebarSecondary": "rgba(24, 30, 52, 0.55)",
+    "card": "rgba(255, 255, 255, 0.05)",
+    "cardHover": "rgba(255, 255, 255, 0.10)",
+    "border": "rgba(255, 255, 255, 0.15)",
+    "borderGlow": "rgba(168, 85, 247, 0.35)",
+    "editor": "rgba(12, 14, 26, 0.86)",
+    "terminal": "rgba(8, 10, 20, 0.90)",
+    "text": "#ffffff",
+    "textMuted": "#94a3b8",
+    "inputBg": "rgba(255, 255, 255, 0.07)",
+    "inputBorder": "rgba(168, 85, 247, 0.30)",
+    "buttonBg": "rgba(168, 85, 247, 0.22)",
+    "buttonHover": "rgba(168, 85, 247, 0.38)",
+    "lightA": "rgba(168, 85, 247, 0.38)",
+    "lightB": "rgba(59, 130, 246, 0.32)",
+    "lightC": "rgba(236, 72, 153, 0.25)",
+    "lightD": "rgba(16, 185, 129, 0.20)"
+  },
+  "glass": {
+    "blur": "24px",
+    "sidebarBlur": "32px",
+    "cardBlur": "18px",
+    "editorBlur": "12px",
+    "borderRadius": "14px",
+    "borderWidth": "1px",
+    "specularHighlight": "linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.02) 100%)",
+    "shadow": "0 12px 40px 0 rgba(0, 0, 0, 0.50)"
+  },
+  "animation": {
+    "enabled": true,
+    "speed": "22s",
+    "breathingSpeed": "14s",
+    "glowIntensity": "1.0",
+    "performanceMode": false
+  }
+}

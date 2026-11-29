@@ -1,0 +1,48 @@
+{
+  "id": "liquid-glass",
+  "name": "Liquid Glass",
+  "author": "Antigravity Liquid Glass",
+  "version": "1.0.0",
+  "description": "极致通透水晶液态玻璃，强反光边缘，白色晶莹高光，高清晰折射",
+  "colors": {
+    "accent": "#67e8f9",
+    "accentForeground": "#0f172a",
+    "accentGlow": "rgba(103, 232, 249, 0.55)",
+    "background": "rgba(8, 12, 22, 0.45)",
+    "sidebar": "rgba(14, 20, 36, 0.55)",
+    "sidebarSecondary": "rgba(20, 30, 50, 0.45)",
+    "card": "rgba(255, 255, 255, 0.08)",
+    "cardHover": "rgba(255, 255, 255, 0.14)",
+    "border": "rgba(255, 255, 255, 0.20)",
+    "borderGlow": "rgba(255, 255, 255, 0.45)",
+    "editor": "rgba(9, 13, 24, 0.82)",
+    "terminal": "rgba(6, 10, 18, 0.88)",
+    "text": "#ffffff",
+    "textMuted": "#cbd5e1",
+    "inputBg": "rgba(255, 255, 255, 0.09)",
+    "inputBorder": "rgba(255, 255, 255, 0.25)",
+    "buttonBg": "rgba(255, 255, 255, 0.15)",
+    "buttonHover": "rgba(255, 255, 255, 0.28)",
+    "lightA": "rgba(56, 189, 248, 0.45)",
+    "lightB": "rgba(192, 132, 252, 0.38)",
+    "lightC": "rgba(255, 255, 255, 0.30)",
+    "lightD": "rgba(34, 211, 238, 0.35)"
+  },
+  "glass": {
+    "blur": "28px",
+    "sidebarBlur": "36px",
+    "cardBlur": "20px",
+    "editorBlur": "14px",
+    "borderRadius": "16px",
+    "borderWidth": "1.2px",
+    "specularHighlight": "linear-gradient(135deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.05) 100%)",
+    "shadow": "0 16px 48px 0 rgba(0, 0, 0, 0.50)"
+  },
+  "animation": {
+    "enabled": true,
+    "speed": "20s",
+    "breathingSpeed": "12s",
+    "glowIntensity": "1.2",
+    "performanceMode": false
+  }
+}

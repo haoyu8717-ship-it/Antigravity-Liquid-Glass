@@ -1,0 +1,34 @@
+{
+  "name": "antigravity-liquid-glass-skin",
+  "version": "2.2.0",
+  "license": "MIT",
+  "description": "All-in-one Apple Liquid Glass UI, Wallpaper Engine live renderer (WebWallGL), 80+ FPS 3D Spatial Parallax, and 1,860-entry zh-CN localization skin center for Google Antigravity.",
+  "keywords": [
+    "antigravity",
+    "liquid-glass",
+    "wallpaper-engine",
+    "webwallgl",
+    "parallax",
+    "3d",
+    "i18n",
+    "zh-cn",
+    "theme",
+    "skin"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "enable": "node SkinManager/cli.js enable",
+    "disable": "node SkinManager/cli.js disable",
+    "status": "node SkinManager/cli.js status",
+    "repair": "node SkinManager/cli.js repair",
+    "patch-splash": "node SkinManager/cli.js patch-splash",
+    "restore-splash": "node SkinManager/cli.js restore-splash",
+    "build": "node SkinManager/build_engine.js",
+    "backup": "node SkinManager/cli.js backup"
+  },
+  "dependencies": {
+    "webwallgl": "^3.1.1"
+  }
+}

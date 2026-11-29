@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antigravity Liquid Glass - 启动加载界面预览 (v2.2.0)</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    width: 100vw;
+    height: 100vh;
+    background: #090a0f;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "PingFang SC", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    user-select: none;
+  }
+
+  /* Ambient Liquid Aurora Glow Orbs */
+  .aurora-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .aurora-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: 0.55;
+    animation: orbFloat 10s infinite alternate ease-in-out;
+  }
+  .orb-1 {
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, #2563eb 0%, rgba(37, 99, 235, 0) 70%);
+    top: 10%;
+    left: 15%;
+    animation-duration: 9s;
+  }
+  .orb-2 {
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, #7c3aed 0%, rgba(124, 58, 237, 0) 70%);
+    bottom: 5%;
+    right: 15%;
+    animation-duration: 12s;
+    animation-delay: -3s;
+  }
+  .orb-3 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #db2777 0%, rgba(219, 39, 119, 0) 70%);
+    top: 30%;
+    right: 25%;
+    animation-duration: 8s;
+    animation-delay: -5s;
+  }
+
+  @keyframes orbFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(35px, -35px) scale(1.12); }
+    100% { transform: translate(-30px, 30px) scale(0.92); }
+  }
+
+  /* Glassmorphism Central Card */
+  .glass-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 58px;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(40px) saturate(190%);
+    -webkit-backdrop-filter: blur(40px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 32px;
+    box-shadow: 
+      0 28px 70px rgba(0, 0, 0, 0.65),
+      inset 0 1px 1px rgba(255, 255, 255, 0.28),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.4);
+    animation: cardAppear 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes cardAppear {
+    0% { opacity: 0; transform: scale(0.93) translateY(14px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Floating Logo & Halo */
+  .logo-wrapper {
+    position: relative;
+    width: 86px;
+    height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: logoFloat 3.8s ease-in-out infinite;
+  }
+
+  .logo-halo {
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.4) 0%, transparent 70%);
+    filter: blur(16px);
+    animation: haloPulse 2.8s ease-in-out infinite alternate;
+  }
+
+  .logo-svg {
+    width: 78px;
+    height: 78px;
+    filter: drop-shadow(0 6px 18px rgba(59, 130, 246, 0.55));
+  }
+
+  @keyframes logoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes haloPulse {
+    0% { opacity: 0.35; transform: scale(0.88); }
+    100% { opacity: 0.85; transform: scale(1.2); }
+  }
+
+  /* Typography */
+  .app-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.32em;
+    margin-top: 24px;
+    text-indent: 0.32em;
+    background: linear-gradient(135deg, #ffffff 40%, #93c5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 14px rgba(255, 255, 255, 0.15);
+  }
+
+  .edition-badge {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 15px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 8px #38bdf8;
+    animation: dotBlink 1.8s infinite;
+  }
+
+  @keyframes dotBlink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.7); }
+  }
+
+  /* High-Tech Shimmer Progress Bar */
+  .progress-track {
+    margin-top: 28px;
+    width: 220px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .progress-shimmer {
+    position: absolute;
+    height: 100%;
+    width: 45%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #38bdf8, #818cf8, transparent);
+    animation: shimmerMove 1.8s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes shimmerMove {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(250%); }
+  }
+
+  .status-text {
+    margin-top: 14px;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    animation: textPulse 2.4s infinite ease-in-out;
+  }
+
+  @keyframes textPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.95; }
+  }
+</style>
+</head>
+<body>
+  <div class="aurora-container">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+
+  <div class="glass-card">
+    <div class="logo-wrapper">
+      <div class="logo-halo"></div>
+      <svg class="logo-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="agLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#60a5fa" />
+            <stop offset="50%" stop-color="#a78bfa" />
+            <stop offset="100%" stop-color="#f472b6" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M144.248 149.062C151.748 154.688 162.998 150.938 152.685 140.625C121.748 110.625 128.31 28.125 89.8727 28.125C51.4352 28.125 57.9977 110.625 27.0602 140.625C15.8102 151.875 27.9977 154.688 35.4977 149.062C64.5602 129.375 62.6852 94.6875 89.8727 94.6875C117.06 94.6875 115.185 129.375 144.248 149.062Z"
+          fill="url(#agLogoGrad)"
+        />
+      </svg>
+    </div>
+
+    <div class="app-title">ANTIGRAVITY</div>
+
+    <div class="edition-badge">
+      <span class="badge-dot"></span>
+      <span>LIQUID GLASS EDITION</span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-shimmer"></div>
+    </div>
+
+    <div class="status-text">Initializing Neural Workspace...</div>
+  </div>
+</body>
+</html>

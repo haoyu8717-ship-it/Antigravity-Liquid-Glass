@@ -1,0 +1,43 @@
+{
+  "activeTheme": "ios-flow",
+  "performanceMode": false,
+  "animationEnabled": true,
+  "blurIntensity": 1,
+  "glassOpacity": 1,
+  "customBackgroundImage": "",
+  "autoInjectOnStartup": true,
+  "enabled": true,
+  "i18nEnabled": true,
+  "splashBeautified": true,
+  "version": "2.2.0",
+  "installedAntigravityVersion": "2.36.0",
+  "maxBackups": 2,
+  "activeWallpaper": null,
+  "weGlassPreset": "crystal",
+  "weGlassSettings": {
+    "scrimOpacity": 0.16,
+    "wallpaperBlur": 0,
+    "glassBlur": 20,
+    "glassOpacity": 0.34,
+    "borderRadius": 18,
+    "accent": "#0071e3",
+    "fpsCap": 60,
+    "pauseOnHidden": true,
+    "showOrbs": false,
+    "keepCurrySidebar": false,
+    "mainTint": 0.10
+  },
+  "parallaxPreset": "subtle",
+  "parallaxSettings": {
+    "enabled": true,
+    "bgDepth": 2.0,
+    "tiltAngle": 1.8,
+    "uiEnabled": true,
+    "sidebarDepth": 0.45,
+    "chatDepth": 0.35,
+    "composerDepth": 0.75,
+    "specularLight": true,
+    "ambientFloat": false,
+    "smoothness": 0.14
+  }
+}

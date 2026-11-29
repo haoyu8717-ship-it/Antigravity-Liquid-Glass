@@ -1,0 +1,50 @@
+# Local Auto/Manual Backups
+backup/
+*.bak
+
+# Temporary Base64 builds and dumps
+backgrounds/*.b64
+backgrounds/custom/
+SkinManager/sidebar_dump.json
+
+# Development & Diagnostic Scratch Scripts
+SkinManager/test_*.js
+SkinManager/inspect_*.js
+SkinManager/debug_*.js
+SkinManager/find_*.js
+SkinManager/walk_*.js
+SkinManager/check_*.js
+SkinManager/verify_*.js
+SkinManager/dump_*.js
+SkinManager/capture_previews.js
+SkinManager/*一键*.bat
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Logs & Runtime State
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Node modules & IDE configs
+node_modules/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Scratch & Brain artifacts & Release Archives
+scratch/
+brain/
+*.zip
+dist-release/
+config/config.json
